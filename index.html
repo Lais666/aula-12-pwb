@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Aula 11 — API · PUT | Programação Web Back-end</title>
+<title>Aula 12 — API · PUT | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <link rel="stylesheet" href="deck/comum.css?v=1">
 <link rel="stylesheet" href="deck/crud.css?v=1">
@@ -52,21 +52,21 @@
   #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
 </style>
 </head>
-<body data-titulo="Programação Web Back-end · Aula 11" data-tema="papel">
+<body data-titulo="Programação Web Back-end · Aula 12" data-tema="papel">
 <div id="stage">
 
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
     <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
     <div class="veu"></div>
-    <div class="olho en" style="--d:100">// AULA 11 · API · PUT</div>
+    <div class="olho en" style="--d:100">// AULA 12 · API · PUT</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>EDITANDO</span><span class="en destaque" style="--d:380">PELA API</span></h1>
     <p class="sub en" style="--d:600">O id vai na <b>URL</b>, os dados novos no <b>body</b>.</p>
     <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
   </section>
 
-  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 10?">
-    <span class="qtag en">// LEMBRA DA AULA 10?</span>
-    <div class="qpergunta en" style="--d:100">Na aula 10, qual status a API devolve<br>quando <span class="destaque">cadastra</span> um livro?</div>
+  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 11?">
+    <span class="qtag en">// LEMBRA DA AULA 11?</span>
+    <div class="qpergunta en" style="--d:100">Na aula 11, qual status a API devolve<br>quando <span class="destaque">cadastra</span> um livro?</div>
     <div class="quiz en" style="--d:250" data-certa="1" data-explica="#revisaoE"><button class="op"><span class="l">A</span>200</button><button class="op"><span class="l">B</span>201</button><button class="op"><span class="l">C</span>404</button></div>
     <div class="explica" id="revisaoE">Isso! <b>201 Created</b>. Hoje veremos o <b>404</b>, quando o livro não existe. 🔎</div>
   </section>
@@ -94,8 +94,8 @@
     <div class="bt" data-sem-clique><button class="btn" id="cGo">▶ corrigir o ano do livro 2</button></div>
   </section>
 
-  <section class="slide dg" id="cod" data-nome="main.py · PUT" data-ed="🐍 main.py · PUT">
-    <header class="cab"><span class="cod">// 06 · main.py</span><h2 class="tit enx">A rota editar_livro completa</h2></header>
+  <section class="slide dg" id="cod" data-nome="main.py · PUT" data-ed="🛣️ view.py · PUT">
+    <header class="cab"><span class="cod">// 06 · view.py</span><h2 class="tit enx">A rota editar_livro completa</h2></header>
   </section>
 
   <section class="slide" id="monta" data-nome="Monte o PUT">
@@ -132,7 +132,7 @@
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
     <div class="passos">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>main.py</b><span>A rota <code>editar_livro(id)</code> com <code>methods=['PUT']</code>.</span></div></div>
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>view.py</b><span>A rota <code>editar_livro(id)</code> com <code>methods=['PUT']</code>.</span></div></div>
       <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Postman</b><span>Método <b>PUT</b>, URL <code>http://127.0.0.1:5000/livros/2</code>.</span></div></div>
       <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Body</b><span><b>raw → JSON</b> com título, autor e ano novos.</span></div></div>
       <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Teste</b><span>Faça um GET depois: o livro mudou? E o <code>/livros/99</code> dá <b>404</b>?</span></div></div>
@@ -163,7 +163,7 @@
 <script src="deck/deck.js?v=2"></script>
 <script src="deck/comum.js?v=1"></script>
 <script>
-  digita("cod", "py", [...C4, [RUN, "Ligar", "<code>app.run</code> sempre no final. Pronto! 🎉"]], junta(C1sem, C2, C3));
+  digita("cod", "py", C4, junta(V0, C3));
 
   (() => {
     const E = ["Método <b>PUT</b>, o <b>id</b> do livro na URL e os dados novos no Body.", "<code>fetchone()</code> procura o livro 2.", "Se veio <b>None</b>: <code>{\"error\": \"Livro não encontrado\"}, 404</code>.", "Pega título, autor e ano novos do body.", "<code>UPDATE livros SET … WHERE id_livro = ?</code> e <code>commit</code>. 💾", "\"Livro atualizado com sucesso!\" e o livro novo."];
